@@ -11,7 +11,7 @@ services:
       - wordpress
 
   wordpress:
-    image: wordpress:7.1-php8.3-fpm
+    image: wordpress:7.1-php8.4-fpm
     environment:
       WORDPRESS_DB_HOST: db
       WORDPRESS_DB_NAME: ${WP_DB_NAME}
@@ -36,7 +36,7 @@ services:
       - db_data:/var/lib/mysql
 
   wpcli:                                            # RA3 · herramienta, no se queda en marcha
-    image: wordpress:cli-php8.3
+    image: wordpress:cli-php8.4
     profiles: ["herramientas"]
     user: "33:33"                                   # mismo usuario (www-data) que el contenedor wordpress
     environment:
